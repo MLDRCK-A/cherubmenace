@@ -1,0 +1,16 @@
+[Unit]
+Description=Frigate Docker Compose Stack
+Requires=docker.service mnt-surveillance.mount
+After=docker.service mnt-surveillance.mount
+BindsTo=mnt-surveillance.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+ExecStartPre=/usr/bin/mountpoint -q /mnt/surveillance
+ExecStart=/usr/bin/docker compose -f /srv/docker/compose/frigate/docker-compose.yml up -d
+ExecStop=/usr/bin/docker compose -f /srv/docker/compose/frigate/docker-compose.yml down
+
+[Install]
+WantedBy=multi-user.target

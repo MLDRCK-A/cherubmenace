@@ -1,0 +1,20 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+
+    dns:
+      - 1.1.1.1
+      - 9.9.9.9
+
+    ports:
+      - "8085:80"
+
+    environment:
+      TZ: America/Los_Angeles
+      CRON_MIN: "30,0"
+
+    volumes:
+      - /srv/docker/appdata/freshrss/data:/var/www/FreshRSS/data
+      - /srv/docker/appdata/freshrss/extensions:/var/www/FreshRSS/extensions

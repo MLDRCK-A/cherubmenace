@@ -1,0 +1,56 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# SSH and private keys
+.ssh/
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Persistent application data
+appdata/
+data/
+recordings/
+surveillance/
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.sql
+
+# Logs and monitoring output
+*.log
+*.csv
+*.cursor
+*.lock
+
+# Backups and archives
+backup/
+backups/
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.zip
+*.old
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

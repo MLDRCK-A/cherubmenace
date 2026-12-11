@@ -1,0 +1,10 @@
+[Unit]
+Description=Log Frigate Memory Every Five Minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+Unit=frigate-memory-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Frigate Recording Health Monitor
+After=docker.service mnt-surveillance.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/frigate-recording-monitor.sh

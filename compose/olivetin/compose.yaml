@@ -1,0 +1,16 @@
+services:
+  olivetin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: cherubmenace/olivetin-wol:latest
+    container_name: olivetin
+
+    network_mode: host
+
+    volumes:
+      - /srv/docker/appdata/olivetin:/config
+      - /srv/docker/appdata/olivetin/ssh:/root/.ssh:ro
+
+    restart: unless-stopped

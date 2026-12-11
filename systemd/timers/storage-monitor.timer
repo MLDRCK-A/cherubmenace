@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Storage Health Monitor Every 5 Minutes
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+AccuracySec=10s
+Unit=storage-monitor.service
+
+[Install]
+WantedBy=timers.target

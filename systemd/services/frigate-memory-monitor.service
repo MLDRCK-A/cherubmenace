@@ -1,0 +1,7 @@
+[Unit]
+Description=Frigate Memory Usage Logger
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/frigate-memory-monitor.sh

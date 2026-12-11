@@ -1,0 +1,14 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+
+    ports:
+      - "3001:8080"
+
+    volumes:
+      - /srv/docker/appdata/open-webui:/app/backend/data
+
+    mem_limit: 2g
+
+    restart: unless-stopped

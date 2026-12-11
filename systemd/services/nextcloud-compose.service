@@ -1,0 +1,16 @@
+[Unit]
+Description=Nextcloud Docker Compose Stack
+Requires=docker.service mnt-storage.mount
+After=docker.service mnt-storage.mount
+BindsTo=mnt-storage.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+ExecStartPre=/usr/bin/mountpoint -q /mnt/storage
+ExecStart=/usr/bin/docker compose -f /srv/docker/compose/nextcloud/compose.yml up -d
+ExecStop=/usr/bin/docker compose -f /srv/docker/compose/nextcloud/compose.yml down
+
+[Install]
+WantedBy=multi-user.target

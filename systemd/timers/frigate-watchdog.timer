@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Frigate Container Every Minute
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+Unit=frigate-watchdog.service
+
+[Install]
+WantedBy=timers.target

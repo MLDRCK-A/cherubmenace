@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Frigate Recordings Every Five Minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=5min
+Unit=frigate-recording-monitor.service
+
+[Install]
+WantedBy=timers.target

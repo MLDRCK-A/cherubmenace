@@ -1,0 +1,7 @@
+[Unit]
+Description=Frigate Container Recovery Watchdog
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/frigate-watchdog.sh

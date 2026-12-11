@@ -1,0 +1,12 @@
+[Unit]
+Description=CherubMenace Storage Health Monitor
+RequiresMountsFor=/mnt/storage
+After=mnt-storage.mount
+ConditionPathIsMountPoint=/mnt/storage
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/storage-monitor.sh
+TimeoutStartSec=60
+Nice=10
+IOSchedulingClass=idle
